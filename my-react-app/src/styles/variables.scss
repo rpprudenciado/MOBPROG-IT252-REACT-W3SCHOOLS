@@ -1,1 +1,17 @@
-// Sass Variables & APC Styling
+$apc-blue: #003366;
+$apc-gold: #f2a900;
+$mobile-breakpoint: 768px;
+
+.apc-banner {
+  background-color: $apc-blue;
+  color: $apc-gold;
+  padding: 1rem;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+
+  @media (max-width: $mobile-breakpoint) {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+}
