@@ -1,8 +1,38 @@
+:root {
+  --bg-page: #f2f2f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eae4d5;
+  --text-primary: #2d0605;
+  --text-muted: #5c564b;
+  --border-color: #b6b09f;
+  --accent: #4c0827;
+  --accent-hover: #200116;
+  --accent-text: #f2f2f2;
+}
+
+.dark-theme {
+  --bg-page: #100007;
+  --bg-surface: #200116;
+  --bg-subtle: #2d0605;
+  --text-primary: #e6ebe0;
+  --text-muted: #b6b09f;
+  --border-color: #4c0827;
+  --accent: #4c0827;
+  --accent-hover: #6e0d39;
+  --accent-text: #eae4d5;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
 }
 
 .container {
@@ -29,8 +59,15 @@ button {
   cursor: pointer;
   padding: 0.5rem 1rem;
   border-radius: 6px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border-color);
+  background-color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.95rem;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
 }
 
 button:focus-visible,
@@ -38,6 +75,6 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #f2a900;
+  outline: 2px solid #b6b09f;
   outline-offset: 2px;
 }

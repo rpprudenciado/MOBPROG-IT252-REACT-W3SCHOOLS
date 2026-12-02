@@ -1,11 +1,23 @@
-$apc-blue: #003366;
-$apc-gold: #f2a900;
+// Signature Dark Plum & Espresso Accents
+$coffee-bean: #100007;
+$midnight-violet: #200116;
+$rich-mahogany: #2d0605;
+$crimson-violet: #4c0827;
+$soft-linen: #e6ebe0;
+
+// Editorial Warm Neutrals
+$paper-white: #f2f2f2;
+$warm-sand: #eae4d5;
+$muted-stone: #b6b09f;
+$obsidian-black: #000000;
+
 $mobile-breakpoint: 768px;
 
 .apc-banner {
-  background-color: $apc-blue;
-  color: $apc-gold;
-  padding: 1rem;
+  background-color: $midnight-violet;
+  color: $warm-sand;
+  border-bottom: 3px solid $crimson-violet;
+  padding: 0.9rem 1rem;
   text-align: center;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -14,4 +26,9 @@ $mobile-breakpoint: 768px;
     padding: 0.75rem 1rem;
     font-size: 0.9rem;
   }
+}
+
+.profile-card-accent {
+  border-top: 3px solid $crimson-violet;
+  border-radius: 8px;
 }
