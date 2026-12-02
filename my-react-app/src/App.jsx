@@ -25,9 +25,9 @@ const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
 const projects = [
   {
     id: 1,
-    title: 'MotoPulse Maintenance Tracker',
-    course: 'INPROLA',
-    techStack: ['Python', 'Custom UI/UX'],
+    title: 'Throttle Therapy Motorbike Travel Blog',
+    course: 'WEBPROG',
+    techStack: ['HTML5', 'CSS3 Grid', 'Flexbox'],
     isCompleted: true,
   },
   {
