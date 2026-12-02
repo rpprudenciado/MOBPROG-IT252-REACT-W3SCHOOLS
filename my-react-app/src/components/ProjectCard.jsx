@@ -20,7 +20,7 @@ const ProjectCard = ({ title, course, techStack, isCompleted, onSelect }) => {
     );
   } else {
     statusBadge = (
-      <span style={{ color: '#8a5a00', fontWeight: 600 }}>
+      <span style={{ color: '#6e0d39', fontWeight: 600 }}>
         Status: Ongoing APC Project
       </span>
     );
