@@ -1,7 +1,6 @@
 import React from 'react';
 
 const ProjectCard = ({ title, course, techStack, isCompleted, onSelect }) => {
-  // CSS-in-JS Object with Ternary Operator
   const cardStyle = {
     border: '1px solid var(--border-color)',
     borderTop: '3px solid var(--accent)',
@@ -12,7 +11,6 @@ const ProjectCard = ({ title, course, techStack, isCompleted, onSelect }) => {
     boxShadow: '0 2px 6px rgba(16, 0, 7, 0.08)',
   };
 
-  // JSX If Statement handled via variable before return
   let statusBadge;
   if (isCompleted) {
     statusBadge = (

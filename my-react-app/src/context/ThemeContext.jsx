@@ -12,7 +12,6 @@ const themeReducer = (state, action) => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  // Starts in Light Mode by default unless Dark Mode is toggled on
   const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
 
   useEffect(() => {
