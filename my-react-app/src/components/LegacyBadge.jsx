@@ -10,7 +10,7 @@ class LegacyBadge extends Component {
     return (
       <div className="apc-banner" title="Official Student Status">
         <p>
-          BSIT - Cloud Computing Sophomore | Asia Pacific College ({this.state.campus})
+          BSIT Sophomore | Asia Pacific College ({this.state.campus})
         </p>
       </div>
     );
