@@ -2,43 +2,42 @@ import React from 'react';
 
 const ProjectCard = ({ title, course, techStack, isCompleted, onSelect }) => {
   const cardStyle = {
-    border: '1px solid var(--border-color)',
-    borderTop: '3px solid var(--accent)',
+    border: '1px solid var(--card-border)',
     borderRadius: '8px',
-    padding: '1.25rem',
-    backgroundColor: isCompleted ? 'var(--bg-surface)' : 'var(--bg-subtle)',
-    color: 'var(--text-primary)',
-    boxShadow: '0 2px 6px rgba(16, 0, 7, 0.08)',
+    padding: '1.2rem',
+    backgroundColor: isCompleted ? 'var(--card-bg)' : 'var(--card-ongoing-bg)',
+    color: 'var(--card-text)',
+    boxShadow: '0 2px 5px rgba(0,0,0,0.1)',
   };
 
   let statusBadge;
   if (isCompleted) {
     statusBadge = (
-      <span style={{ color: '#2e6b40', fontWeight: 600 }}>
-        Status: Completed
+      <span style={{ color: 'var(--status-done)', fontWeight: 'bold' }}>
+        Completed
       </span>
     );
   } else {
     statusBadge = (
-      <span style={{ color: '#6e0d39', fontWeight: 600 }}>
-        Status: Ongoing APC Project
+      <span style={{ color: 'var(--status-ongoing)', fontWeight: 'bold' }}>
+        Ongoing APC Project
       </span>
     );
   }
 
   return (
-    <article style={cardStyle}>
+    <div style={cardStyle}>
       <h3>{title}</h3>
-      <p style={{ color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+      <p style={{ color: 'var(--card-muted)', marginTop: '4px' }}>
         <small>Subject: {course}</small>
       </p>
-      <p style={{ marginTop: '0.5rem' }}>Tech: {techStack.join(', ')}</p>
-      <div style={{ margin: '0.75rem 0' }}>{statusBadge}</div>
+      <p style={{ marginTop: '6px' }}>Tech: {techStack.join(', ')}</p>
+      <div style={{ margin: '10px 0' }}>{statusBadge}</div>
 
       <button type="button" onClick={() => onSelect(title)}>
         View Details
       </button>
-    </article>
+    </div>
   );
 };
 

@@ -6,12 +6,12 @@ const CustomInput = forwardRef((props, ref) => (
     {...props}
     style={{
       width: '100%',
-      padding: '0.65rem 0.75rem',
-      marginBottom: '0.85rem',
-      borderRadius: '6px',
-      border: '1px solid var(--border-color)',
-      backgroundColor: 'var(--bg-surface)',
-      color: 'var(--text-primary)',
+      padding: '8px',
+      marginBottom: '10px',
+      borderRadius: '4px',
+      border: '1px solid var(--card-border)',
+      backgroundColor: 'var(--input-bg)',
+      color: 'var(--card-text)',
     }}
   />
 ));
@@ -38,30 +38,18 @@ const ContactForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     alert(
-      `Thank you, ${formData.name}! Your ${formData.inquiryType} message was recorded.`
+      `Thank you, ${formData.name}! Your ${formData.inquiryType} message was sent.`
     );
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{
-        marginTop: '1.5rem',
-        maxWidth: '540px',
-        padding: '1.75rem',
-        borderRadius: '8px',
-        border: '1px solid var(--border-color)',
-        borderTop: '3px solid var(--accent)',
-        backgroundColor: 'var(--bg-surface)',
-        color: 'var(--text-primary)',
-      }}
-    >
-      <h3 style={{ marginBottom: '1rem' }}>Connect with Me (Makati / Hybrid)</h3>
+    <form onSubmit={handleSubmit} style={{ marginTop: '2rem', maxWidth: '500px' }}>
+      <h3 style={{ marginBottom: '12px' }}>Connect with Me (Makati / Hybrid)</h3>
 
       <button
         type="button"
         onClick={() => nameInputRef.current && nameInputRef.current.focus()}
-        style={{ marginBottom: '0.85rem' }}
+        style={{ marginBottom: '10px' }}
       >
         Focus Name Input
       </button>
@@ -76,32 +64,28 @@ const ContactForm = () => {
         required
       />
 
-      <div style={{ marginBottom: '0.85rem' }}>
-        <label htmlFor="inquiryType" style={{ marginRight: '0.5rem' }}>
-          Purpose:
-        </label>
-        <select
-          id="inquiryType"
-          name="inquiryType"
-          value={formData.inquiryType}
-          onChange={handleChange}
-          style={{
-            padding: '0.5rem',
-            borderRadius: '6px',
-            border: '1px solid var(--border-color)',
-            backgroundColor: 'var(--bg-surface)',
-            color: 'var(--text-primary)',
-          }}
-        >
-          <option value="Internship">OJT / Internship Opportunity</option>
-          <option value="Collab">APC Hackathon / Org Collab</option>
-          <option value="Freelance">Cloud & Web Project</option>
-        </select>
-      </div>
+      <label htmlFor="inquiryType">Purpose: </label>
+      <select
+        id="inquiryType"
+        name="inquiryType"
+        value={formData.inquiryType}
+        onChange={handleChange}
+        style={{
+          padding: '6px',
+          borderRadius: '4px',
+          border: '1px solid var(--card-border)',
+          backgroundColor: 'var(--input-bg)',
+          color: 'var(--card-text)',
+        }}
+      >
+        <option value="Internship">OJT / Internship Opportunity</option>
+        <option value="Collab">APC Hackathon / Org Collab</option>
+        <option value="Freelance">Freelance Web Project</option>
+      </select>
 
-      <div style={{ margin: '0.85rem 0' }}>
+      <div style={{ margin: '10px 0' }}>
         <span>Preferred Reply: </span>
-        <label style={{ marginLeft: '0.5rem' }}>
+        <label>
           <input
             type="radio"
             name="contactMethod"
@@ -111,7 +95,7 @@ const ContactForm = () => {
           />{' '}
           Email
         </label>
-        <label style={{ marginLeft: '1rem' }}>
+        <label style={{ marginLeft: '10px' }}>
           <input
             type="radio"
             name="contactMethod"
@@ -131,15 +115,15 @@ const ContactForm = () => {
         onChange={handleChange}
         style={{
           width: '100%',
-          padding: '0.65rem 0.75rem',
-          borderRadius: '6px',
-          border: '1px solid var(--border-color)',
-          backgroundColor: 'var(--bg-surface)',
-          color: 'var(--text-primary)',
+          padding: '8px',
+          borderRadius: '4px',
+          border: '1px solid var(--card-border)',
+          backgroundColor: 'var(--input-bg)',
+          color: 'var(--card-text)',
         }}
       />
 
-      <div style={{ margin: '0.85rem 0 1.15rem' }}>
+      <div style={{ margin: '10px 0' }}>
         <label>
           <input
             type="checkbox"

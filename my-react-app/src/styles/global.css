@@ -1,25 +1,23 @@
 :root {
-  --bg-page: #f2f2f2;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f3ede2;
-  --text-primary: #2d0605;
-  --text-muted: #5c564b;
-  --border-color: #b6b09f;
-  --accent: #4c0827;
-  --accent-hover: #200116;
-  --accent-text: #f2f2f2;
+  --card-bg: #ffffff;
+  --card-ongoing-bg: #fff8e7;
+  --card-text: #121212;
+  --card-muted: #555555;
+  --card-border: #dddddd;
+  --input-bg: #ffffff;
+  --status-done: #1b7f3b;
+  --status-ongoing: #c97a00;
 }
 
 .dark-theme {
-  --bg-page: #100007;
-  --bg-surface: #200116;
-  --bg-subtle: #2d0605;
-  --text-primary: #e6ebe0;
-  --text-muted: #b6b09f;
-  --border-color: #4c0827;
-  --accent: #4c0827;
-  --accent-hover: #6e0d39;
-  --accent-text: #eae4d5;
+  --card-bg: #1e1e1e;
+  --card-ongoing-bg: #2a2416;
+  --card-text: #f5f5f5;
+  --card-muted: #bbbbbb;
+  --card-border: #333333;
+  --input-bg: #252525;
+  --status-done: #4ade80;
+  --status-ongoing: #f2a900;
 }
 
 * {
@@ -29,52 +27,36 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-body {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  line-height: 1.6;
-}
-
 .container {
   max-width: 1100px;
   margin: 0 auto;
   padding: 1.5rem 1rem;
 }
 
-/* Mobile-First Responsive Grid */
 .project-grid {
   display: grid;
-  grid-template-columns: 1fr; /* 1 column on mobile */
+  grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
-/* Tablet and Desktop view */
 @media (min-width: 768px) {
   .project-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 columns on larger screens */
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 button {
   cursor: pointer;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.95rem;
   border-radius: 6px;
-  border: 1px solid var(--border-color);
-  background-color: var(--accent);
-  color: var(--accent-text);
-  font-size: 0.95rem;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  border: 1px solid #003366;
+  background-color: #003366;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
 button:hover {
-  background-color: var(--accent-hover);
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #b6b09f;
-  outline-offset: 2px;
+  background-color: #002244;
+  border-color: #f2a900;
 }

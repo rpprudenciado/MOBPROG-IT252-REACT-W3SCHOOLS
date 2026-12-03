@@ -8,45 +8,35 @@ const Modal = ({ isOpen, onClose, projectTitle }) => {
 
   return ReactDOM.createPortal(
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-project-title"
       style={{
         position: 'fixed',
         top: 0,
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(16, 0, 7, 0.72)',
+        backgroundColor: 'rgba(0,0,0,0.7)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '1rem',
         zIndex: 1000,
       }}
     >
       <div
         style={{
-          backgroundColor: 'var(--bg-surface)',
-          color: 'var(--text-primary)',
-          border: '1px solid var(--border-color)',
-          borderTop: '4px solid var(--accent)',
+          background: 'var(--card-bg)',
+          color: 'var(--card-text)',
           padding: '2rem',
           borderRadius: '8px',
-          maxWidth: '420px',
-          width: '100%',
+          maxWidth: '400px',
+          width: '90%',
+          borderTop: '4px solid #f2a900',
         }}
       >
-        <h2 id="modal-project-title">{projectTitle}</h2>
-        <p style={{ marginTop: '0.75rem', color: 'var(--text-muted)' }}>
-          Built during my 2nd Year BSIT coursework at Asia Pacific College.
-          Ready for live demonstration and review.
+        <h2>{projectTitle}</h2>
+        <p style={{ marginTop: '0.75rem' }}>
+          Built during my 2nd Year at Asia Pacific College. Ready for live demo!
         </p>
-        <button
-          type="button"
-          onClick={onClose}
-          style={{ marginTop: '1.25rem' }}
-        >
+        <button type="button" onClick={onClose} style={{ marginTop: '1rem' }}>
           Close
         </button>
       </div>

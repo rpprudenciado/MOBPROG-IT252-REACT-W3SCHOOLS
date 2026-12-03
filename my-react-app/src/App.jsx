@@ -8,9 +8,9 @@ import React, {
   Suspense,
   lazy,
 } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
-import Header from './components/Header';
+import headerStyles from './components/Header.module.css';
 import LegacyBadge from './components/LegacyBadge';
 import ProjectCard from './components/ProjectCard';
 import Modal from './components/Modal';
@@ -47,21 +47,19 @@ const projects = [
 ];
 
 const PortfolioContent = () => {
-  const { state } = useContext(ThemeContext);
+  const { state, dispatch } = useContext(ThemeContext);
   const [selectedProject, setSelectedProject] = useState(null);
   const [filter, setFilter] = useState('ALL');
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
     document.title = state.darkMode
-      ? 'Rhona-Mae Prudenciado | APC Portfolio (Dark)'
-      : 'Rhona-Mae Prudenciado | APC Portfolio (Light)';
+      ? 'APC Portfolio (Dark)'
+      : 'APC Portfolio (Light)';
   }, [state.darkMode]);
 
   const filteredProjects = useMemo(() => {
-    return projects.filter((project) =>
-      filter === 'ALL' ? true : project.isCompleted
-    );
+    return projects.filter((p) => (filter === 'ALL' ? true : p.isCompleted));
   }, [filter]);
 
   const handleSelectProject = useCallback((title) => {
@@ -77,13 +75,42 @@ const PortfolioContent = () => {
   return (
     <div
       style={{
-        backgroundColor: 'var(--bg-page)',
-        color: 'var(--text-primary)',
+        backgroundColor: state.darkMode ? '#121212' : '#f9f9f9',
+        color: state.darkMode ? '#ffffff' : '#121212',
         minHeight: '100vh',
       }}
     >
       <LegacyBadge />
-      <Header />
+
+      <nav className={headerStyles.navbar}>
+        <h2>Rhona-Mae Prudenciado | APC</h2>
+        <div>
+          <Link
+            to="/"
+            style={{ color: 'white', marginRight: '15px', textDecoration: 'none' }}
+          >
+            Projects
+          </Link>
+          <Link
+            to="/contact"
+            style={{ color: 'white', marginRight: '15px', textDecoration: 'none' }}
+          >
+            Contact
+          </Link>
+          <button
+            type="button"
+            onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
+            style={{
+              backgroundColor: '#f2a900',
+              color: '#003366',
+              borderColor: '#f2a900',
+              fontWeight: 700,
+            }}
+          >
+            {state.darkMode ? 'Light' : 'Dark'}
+          </button>
+        </div>
+      </nav>
 
       <main className="container">
         <Routes>
@@ -91,14 +118,7 @@ const PortfolioContent = () => {
             path="/"
             element={
               <>
-                <div
-                  style={{
-                    marginBottom: '1.5rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.75rem',
-                  }}
-                >
+                <div style={{ marginBottom: '1rem' }}>
                   <button
                     type="button"
                     onClick={() => handleFilterChange('ALL')}
@@ -108,10 +128,11 @@ const PortfolioContent = () => {
                   <button
                     type="button"
                     onClick={() => handleFilterChange('COMPLETED')}
+                    style={{ marginLeft: '10px' }}
                   >
                     Completed Only
                   </button>
-                  {isPending && <span>Filtering...</span>}
+                  {isPending && <span> Filtering...</span>}
                 </div>
 
                 <div className="project-grid">
