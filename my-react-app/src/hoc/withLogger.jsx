@@ -1,13 +1,18 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 
 const withLogger = (WrappedComponent, componentName) => {
-  return (props) => {
+  const LoggedComponent = (props) => {
     useEffect(() => {
-      console.log(`Visitor viewed: ${componentName}`);
+      if (import.meta.env.DEV) {
+        console.debug(`[Portfolio Trace] Mounted: ${componentName}`);
+      }
     }, []);
 
     return <WrappedComponent {...props} />;
   };
+
+  LoggedComponent.displayName = `withLogger(${componentName})`;
+  return LoggedComponent;
 };
 
 export default withLogger;

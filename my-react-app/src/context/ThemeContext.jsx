@@ -1,21 +1,43 @@
-import React, { createContext, useEffect, useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
+import { ThemeContext } from './themeContextValue';
 
-export const ThemeContext = createContext();
+const THEME_STORAGE_KEY = 'rmp-portfolio-theme';
+
+const getInitialDarkMode = () => {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light') return false;
+    if (saved === 'dark') return true;
+  } catch {
+    // Ignore storage read errors in restricted environments
+  }
+  return true;
+};
 
 const themeReducer = (state, action) => {
   switch (action.type) {
     case 'TOGGLE_THEME':
-      return { ...state, darkMode: !state.darkMode };
+      return { darkMode: !state.darkMode };
+    case 'SET_THEME':
+      return { darkMode: Boolean(action.payload) };
     default:
       return state;
   }
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
+  const [state, dispatch] = useReducer(themeReducer, undefined, () => ({
+    darkMode: getInitialDarkMode(),
+  }));
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark-theme', state.darkMode);
+    const root = document.documentElement;
+    root.classList.toggle('dark', state.darkMode);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, state.darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage write errors
+    }
   }, [state.darkMode]);
 
   return (

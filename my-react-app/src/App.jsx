@@ -1,169 +1,209 @@
-import React, {
-  useState,
-  useEffect,
-  useMemo,
-  useCallback,
-  useTransition,
-  useContext,
-  Suspense,
-  lazy,
-} from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { ThemeProvider, ThemeContext } from './context/ThemeContext';
-import headerStyles from './components/Header.module.css';
-import LegacyBadge from './components/LegacyBadge';
-import ProjectCard from './components/ProjectCard';
+import { Suspense, lazy, useCallback, useContext, useEffect, useMemo, useState, useTransition } from 'react';
+import { HashRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import Footer from './components/Footer';
+import Header from './components/Header';
 import Modal from './components/Modal';
+import ProjectCard from './components/ProjectCard';
+import { ThemeProvider } from './context/ThemeContext';
+import { ThemeContext } from './context/themeContextValue';
+import { CERTIFICATES, PROFILE, PROJECTS } from './data/portfolioData';
 import withLogger from './hoc/withLogger';
-import './styles/global.css';
-import './styles/variables.scss';
+import CvPage from './pages/CvPage';
+import Home from './pages/Home';
+import Labs from './pages/Labs';
+import Projects from './pages/Projects';
 
+// React Suspense (Lazy-loaded ContactForm)
 const ContactForm = lazy(() => import('./components/ContactForm'));
 
+// HOC wrapping ProjectCard
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
 
-const projects = [
-  {
-    id: 1,
-    title: 'Throttle Therapy Motorbike Travel Blog',
-    course: 'WEBPROG',
-    techStack: ['HTML5', 'CSS3 Grid', 'Flexbox'],
-    isCompleted: true,
-  },
-  {
-    id: 2,
-    title: 'Navig8 IT Career Roadmap',
-    course: 'USERDES',
-    techStack: ['HTML5', 'CSS3', 'Bootstrap 5'],
-    isCompleted: true,
-  },
-  {
-    id: 3,
-    title: 'APC Student Portfolio Lab',
-    course: 'MOBPROG',
-    techStack: ['React', 'Sass', 'Vite'],
-    isCompleted: false,
-  },
-];
+const ROUTE_TITLES = {
+  '/': PROFILE.shortName,
+  '/projects': `${PROFILE.shortName} | Projects`,
+  '/labs': `${PROFILE.shortName} | Hardware Labs`,
+  '/cv': `${PROFILE.shortName} | CV`,
+  '/contact': `${PROFILE.shortName} | Contact`,
+};
 
 const PortfolioContent = () => {
-  const { state, dispatch } = useContext(ThemeContext);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [filter, setFilter] = useState('ALL');
+  const { state } = useContext(ThemeContext);
+  const location = useLocation();
+
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [activeLayer, setActiveLayer] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeCertCategory, setActiveCertCategory] = useState('All');
+  const [activeSection, setActiveSection] = useState(null);
   const [isPending, startTransition] = useTransition();
 
+  // Dynamic browser tab title and top-of-page scroll reset per active route/section
   useEffect(() => {
-    document.title = state.darkMode
-      ? 'APC Portfolio (Dark)'
-      : 'APC Portfolio (Light)';
-  }, [state.darkMode]);
+    if (location.pathname === '/' && activeSection) {
+      document.title = `${PROFILE.shortName} | ${activeSection}`;
+    } else {
+      document.title = ROUTE_TITLES[location.pathname] ?? PROFILE.shortName;
+    }
+  }, [location.pathname, activeSection]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  const featuredProject = useMemo(
+    () => PROJECTS.find((proj) => proj.featured) ?? PROJECTS[0],
+    [],
+  );
+
+  // useMemo filtering projects by system layer + search query
   const filteredProjects = useMemo(() => {
-    return projects.filter((p) => (filter === 'ALL' ? true : p.isCompleted));
-  }, [filter]);
+    const query = searchQuery.trim().toLowerCase();
+    return PROJECTS.filter((proj) => {
+      const matchesLayer = activeLayer === 'All' ? true : proj.category === activeLayer;
+      const matchesQuery = query
+        ? proj.title.toLowerCase().includes(query) ||
+          proj.summary.toLowerCase().includes(query) ||
+          proj.techStack.some((item) => item.toLowerCase().includes(query))
+        : true;
+      return matchesLayer && matchesQuery;
+    });
+  }, [activeLayer, searchQuery]);
 
-  const handleSelectProject = useCallback((title) => {
-    setSelectedProject(title);
+  const filteredCertificates = useMemo(
+    () =>
+      CERTIFICATES.filter((cert) =>
+        activeCertCategory === 'All' ? true : cert.category === activeCertCategory,
+      ),
+    [activeCertCategory],
+  );
+
+  const selectedProject = useMemo(
+    () => PROJECTS.find((proj) => proj.id === selectedProjectId) ?? null,
+    [selectedProjectId],
+  );
+
+  // useCallback memoized handlers
+  const handleSelectProject = useCallback((projectId) => {
+    setSelectedProjectId(projectId);
   }, []);
 
-  const handleFilterChange = (newFilter) => {
+  const handleCloseModal = useCallback(() => {
+    setSelectedProjectId(null);
+  }, []);
+
+  // useTransition for responsive filter switching
+  const handleLayerChange = useCallback((nextLayer) => {
     startTransition(() => {
-      setFilter(newFilter);
+      setActiveLayer(nextLayer);
     });
-  };
+  }, []);
+
+  const handleCertCategoryChange = useCallback((nextCategory) => {
+    startTransition(() => {
+      setActiveCertCategory(nextCategory);
+    });
+  }, []);
 
   return (
-    <div
-      style={{
-        backgroundColor: state.darkMode ? '#121212' : '#f9f9f9',
-        color: state.darkMode ? '#ffffff' : '#121212',
-        minHeight: '100vh',
-      }}
-    >
-      <LegacyBadge />
+    <div className="min-h-screen flex flex-col">
+      <Header activeSection={activeSection} onSectionSelect={setActiveSection} />
 
-      <nav className={headerStyles.navbar}>
-        <h2>Rhona-Mae Prudenciado | APC</h2>
-        <div>
-          <Link
-            to="/"
-            style={{ color: 'white', marginRight: '15px', textDecoration: 'none' }}
-          >
-            Projects
-          </Link>
-          <Link
-            to="/contact"
-            style={{ color: 'white', marginRight: '15px', textDecoration: 'none' }}
-          >
-            Contact
-          </Link>
-          <button
-            type="button"
-            onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
-            style={{
-              backgroundColor: '#f2a900',
-              color: '#003366',
-              borderColor: '#f2a900',
-              fontWeight: 700,
-            }}
-          >
-            {state.darkMode ? 'Light' : 'Dark'}
-          </button>
-        </div>
-      </nav>
-
-      <main className="container">
+      <main className="flex-1">
         <Routes>
           <Route
             path="/"
             element={
-              <>
-                <div style={{ marginBottom: '1rem' }}>
-                  <button
-                    type="button"
-                    onClick={() => handleFilterChange('ALL')}
-                  >
-                    All Projects
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleFilterChange('COMPLETED')}
-                    style={{ marginLeft: '10px' }}
-                  >
-                    Completed Only
-                  </button>
-                  {isPending && <span> Filtering...</span>}
-                </div>
-
-                <div className="project-grid">
-                  {filteredProjects.map((proj) => (
-                    <LoggedProjectCard
-                      key={proj.id}
-                      {...proj}
-                      onSelect={handleSelectProject}
-                    />
-                  ))}
-                </div>
-              </>
+              <Home
+                featuredProject={featuredProject}
+                filteredProjects={filteredProjects}
+                activeLayer={activeLayer}
+                onLayerChange={handleLayerChange}
+                isPending={isPending}
+                onSelectProject={handleSelectProject}
+                LoggedProjectCard={LoggedProjectCard}
+                filteredCertificates={filteredCertificates}
+                activeCertCategory={activeCertCategory}
+                onCertCategoryChange={handleCertCategoryChange}
+              />
             }
           />
-
+          <Route
+            path="/projects"
+            element={
+              <Projects
+                filteredCount={filteredProjects.length}
+                activeLayer={activeLayer}
+                onLayerChange={handleLayerChange}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                isPending={isPending}
+              >
+                {filteredProjects.map((proj) => (
+                  <LoggedProjectCard key={proj.id} {...proj} onSelect={handleSelectProject} />
+                ))}
+              </Projects>
+            }
+          />
+          <Route path="/labs" element={<Labs />} />
+          <Route path="/cv" element={<CvPage />} />
           <Route
             path="/contact"
             element={
-              <Suspense fallback={<div>Loading Contact Form...</div>}>
-                <ContactForm />
-              </Suspense>
+              <section className="container py-12 md:py-16" aria-labelledby="contact-route-heading">
+                <div className="mb-6 max-w-2xl">
+                  <h1 id="contact-route-heading" className="text-3xl font-extrabold tracking-tight md:text-4xl">
+                    Contact &amp; Collaboration
+                  </h1>
+                  <p className="mt-2 text-sm text-[var(--ink-muted)] md:text-base">
+                    Open to OJT / internship opportunities, technical collaborations, and software builds.
+                  </p>
+                </div>
+                <Suspense
+                  fallback={
+                    <div className="rounded-2xl border border-[var(--border-subtle)] p-6 text-sm text-[var(--ink-muted)]">
+                      Loading Contact Form...
+                    </div>
+                  }
+                >
+                  <ContactForm />
+                </Suspense>
+              </section>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <Home
+                featuredProject={featuredProject}
+                filteredProjects={filteredProjects}
+                activeLayer={activeLayer}
+                onLayerChange={handleLayerChange}
+                isPending={isPending}
+                onSelectProject={handleSelectProject}
+                LoggedProjectCard={LoggedProjectCard}
+                filteredCertificates={filteredCertificates}
+                activeCertCategory={activeCertCategory}
+                onCertCategoryChange={handleCertCategoryChange}
+              />
             }
           />
         </Routes>
       </main>
 
+      <Footer />
+
+      {/* React Portal Modal */}
       <Modal
-        isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
-        projectTitle={selectedProject}
+        isOpen={Boolean(selectedProject)}
+        onClose={handleCloseModal}
+        project={selectedProject}
       />
+
+      {/* Explicit theme state reference for screen readers */}
+      <span className="sr-only">
+        {state.darkMode ? 'Dark theme active' : 'Light theme active'}
+      </span>
     </div>
   );
 };
