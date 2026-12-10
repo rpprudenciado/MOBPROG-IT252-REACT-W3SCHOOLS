@@ -1,0 +1,42 @@
+$coffee-bean: #100007;
+$midnight-violet: #200116;
+$rich-mahogany: #2d0605;
+$crimson-violet: #4c0827;
+$soft-linen: #e6ebe0;
+$apc-blue: #003366;
+$apc-gold: #f2a900;
+$mobile-breakpoint: 768px;
+
+.rmp-status-strip {
+  background-color: $midnight-violet;
+  color: $soft-linen;
+  border-bottom: 1px solid rgba($soft-linen, 0.14);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+
+.apc-accent-chip {
+  background-color: rgba($apc-blue, 0.12);
+  color: $apc-gold;
+  border: 1px solid rgba($apc-gold, 0.35);
+
+  &:hover {
+    border-color: $apc-gold;
+  }
+}
+
+.rmp-accent-pill {
+  background-color: $crimson-violet;
+  color: $soft-linen;
+  border: 1px solid rgba($soft-linen, 0.22);
+}
+
+@media (max-width: $mobile-breakpoint) {
+  .rmp-status-strip {
+    font-size: 0.6875rem;
+    padding: 0.45rem 0.75rem;
+  }
+}
