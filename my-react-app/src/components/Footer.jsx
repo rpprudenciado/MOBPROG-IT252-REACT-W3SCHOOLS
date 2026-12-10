@@ -5,7 +5,7 @@ import { GithubIcon, LinkedInIcon } from './BrandIcons';
 import LegacyBadge from './LegacyBadge';
 
 const Footer = () => (
-  <footer className="no-print mt-28 border-t border-[var(--border-subtle)] py-12">
+  <footer className="no-print mt-10 border-t border-[var(--border-subtle)] py-10">
     <div className="container flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
       <div>
         <div className="flex flex-wrap items-center gap-2">

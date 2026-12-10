@@ -52,7 +52,7 @@ const Home = ({
   };
 
   return (
-    <div className="space-y-24 pb-16 md:space-y-28">
+    <div className="space-y-24 pb-8 md:space-y-28">
       {/* Hero Section — Balanced full-screen arrival */}
       <section
         className="flex min-h-[calc(100vh-6rem)] items-center py-12 md:py-16"
