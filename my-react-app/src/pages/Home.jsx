@@ -8,7 +8,6 @@ import {
   Cloud,
   Cpu,
   Database,
-  FileText,
   GraduationCap,
   Maximize2,
   Palette,
@@ -412,25 +411,15 @@ const Home = ({
                   <p className="font-mono-label text-[11px] text-[var(--ink-muted)]">
                     {cert.issuer} &middot; {cert.year}
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                  <div className="mt-3">
                     <button
                       type="button"
                       onClick={() => onSelectCertificate?.(cert)}
-                      className="cta-neutral inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
+                      className="cta-neutral inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold"
                     >
                       <Maximize2 className="h-3 w-3" aria-hidden="true" />
                       <span>View Wide</span>
                     </button>
-                    <a
-                      href={cert.pdfUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ink-primary)] no-underline hover:text-[var(--accent-text)]"
-                    >
-                      <FileText className="h-3 w-3" aria-hidden="true" />
-                      <span>PDF</span>
-                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                    </a>
                   </div>
                 </div>
               </div>

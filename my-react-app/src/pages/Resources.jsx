@@ -42,7 +42,7 @@ const RESOURCE_CREDITS = [
       {
         name: 'Rhona-Mae Prudenciado — Hardware Captures, Portrait & Technical Certificates',
         url: 'https://github.com/rpprudenciado/Arduino-Embedded-Systems-Labs',
-        note: 'Original Arduino Uno lab photographs, personal portrait, and verified completion PDFs/previews.',
+        note: 'Original Arduino Uno lab photographs, personal portrait, and verified completion certificate images.',
       },
     ],
   },

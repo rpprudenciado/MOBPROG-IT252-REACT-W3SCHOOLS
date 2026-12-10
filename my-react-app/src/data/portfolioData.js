@@ -284,7 +284,6 @@ export const CERTIFICATES = [
     category: 'Cloud & Networking',
     year: '2025',
     image: certLinuxImg,
-    pdfUrl: '/certificates/introduction-to-linux.pdf',
   },
   {
     id: 'cert-cisco-1',
@@ -293,7 +292,6 @@ export const CERTIFICATES = [
     category: 'Cloud & Networking',
     year: '2026',
     image: certCisco1Img,
-    pdfUrl: '/certificates/exploring-networks-cisco-packet-tracer.pdf',
   },
   {
     id: 'cert-cisco-2',
@@ -302,7 +300,6 @@ export const CERTIFICATES = [
     category: 'Cloud & Networking',
     year: '2026',
     image: certCisco2Img,
-    pdfUrl: '/certificates/getting-started-cisco-packet-tracer.pdf',
   },
   {
     id: 'cert-react',
@@ -311,7 +308,6 @@ export const CERTIFICATES = [
     category: 'Web, Git & Leadership',
     year: '2026',
     image: certReactImg,
-    pdfUrl: '/certificates/react-essential-training.pdf',
   },
   {
     id: 'cert-git',
@@ -320,7 +316,6 @@ export const CERTIFICATES = [
     category: 'Web, Git & Leadership',
     year: '2026',
     image: certGitImg,
-    pdfUrl: '/certificates/learning-git-and-github.pdf',
   },
   {
     id: 'cert-db',
@@ -329,7 +324,6 @@ export const CERTIFICATES = [
     category: 'Software & Data',
     year: '2026',
     image: certDbImg,
-    pdfUrl: '/certificates/programming-foundations-databases.pdf',
   },
   {
     id: 'cert-java',
@@ -338,7 +332,6 @@ export const CERTIFICATES = [
     category: 'Software & Data',
     year: '2026',
     image: certJavaImg,
-    pdfUrl: '/certificates/java-foundations-award.pdf',
   },
   {
     id: 'cert-python-ds',
@@ -347,7 +340,6 @@ export const CERTIFICATES = [
     category: 'Software & Data',
     year: '2026',
     image: certPythonDsImg,
-    pdfUrl: '/certificates/python-data-structures-stacks-queues.pdf',
   },
   {
     id: 'cert-agentblazer',
@@ -356,7 +348,6 @@ export const CERTIFICATES = [
     category: 'Web, Git & Leadership',
     year: '2025',
     image: certAgentblazerImg,
-    pdfUrl: '/certificates/agentblazer-championship.pdf',
   },
   {
     id: 'cert-tech-brgy',
@@ -365,7 +356,6 @@ export const CERTIFICATES = [
     category: 'Web, Git & Leadership',
     year: '2026',
     image: certTechBrgyImg,
-    pdfUrl: '/certificates/tech-brgy-summit.pdf',
   },
 ];
 
