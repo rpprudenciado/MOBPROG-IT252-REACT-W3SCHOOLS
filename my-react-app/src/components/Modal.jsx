@@ -32,11 +32,11 @@ const CertificateModalBody = ({ certificate, onClose }) => (
       </button>
     </div>
 
-    <div className="mt-5 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-zinc-950">
+    <div className="mt-5 overflow-hidden rounded-xl">
       <img
         src={certificate.image}
         alt={`${certificate.title} full certificate`}
-        className="max-h-[72vh] w-full object-contain"
+        className="block h-auto w-full"
       />
     </div>
 
