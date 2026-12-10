@@ -36,6 +36,7 @@ const PortfolioContent = () => {
 
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [selectedGalleryItem, setSelectedGalleryItem] = useState(null);
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
   const [activeLayer, setActiveLayer] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCertCategory, setActiveCertCategory] = useState('All');
@@ -90,17 +91,26 @@ const PortfolioContent = () => {
   // useCallback memoized handlers
   const handleSelectProject = useCallback((projectId) => {
     setSelectedGalleryItem(null);
+    setSelectedCertificate(null);
     setSelectedProjectId(projectId);
   }, []);
 
   const handleSelectGalleryItem = useCallback((item) => {
     setSelectedProjectId(null);
+    setSelectedCertificate(null);
     setSelectedGalleryItem(item);
+  }, []);
+
+  const handleSelectCertificate = useCallback((cert) => {
+    setSelectedProjectId(null);
+    setSelectedGalleryItem(null);
+    setSelectedCertificate(cert);
   }, []);
 
   const handleCloseModal = useCallback(() => {
     setSelectedProjectId(null);
     setSelectedGalleryItem(null);
+    setSelectedCertificate(null);
   }, []);
 
   // useTransition for responsive filter switching
@@ -133,6 +143,7 @@ const PortfolioContent = () => {
                 isPending={isPending}
                 onSelectProject={handleSelectProject}
                 onSelectGalleryItem={handleSelectGalleryItem}
+                onSelectCertificate={handleSelectCertificate}
                 LoggedProjectCard={LoggedProjectCard}
                 filteredCertificates={filteredCertificates}
                 activeCertCategory={activeCertCategory}
@@ -196,6 +207,7 @@ const PortfolioContent = () => {
                 isPending={isPending}
                 onSelectProject={handleSelectProject}
                 onSelectGalleryItem={handleSelectGalleryItem}
+                onSelectCertificate={handleSelectCertificate}
                 LoggedProjectCard={LoggedProjectCard}
                 filteredCertificates={filteredCertificates}
                 activeCertCategory={activeCertCategory}
@@ -208,12 +220,13 @@ const PortfolioContent = () => {
 
       <Footer />
 
-      {/* React Portal Modal (Case Study or Gallery Image Preview) */}
+      {/* React Portal Modal (Case Study, Gallery Photo, or Certificate Viewer) */}
       <Modal
-        isOpen={Boolean(selectedProject || selectedGalleryItem)}
+        isOpen={Boolean(selectedProject || selectedGalleryItem || selectedCertificate)}
         onClose={handleCloseModal}
         project={selectedProject}
         galleryItem={selectedGalleryItem}
+        certificate={selectedCertificate}
       />
 
       {/* Explicit theme state reference for screen readers */}

@@ -8,7 +8,9 @@ import {
   Cloud,
   Cpu,
   Database,
+  FileText,
   GraduationCap,
+  Maximize2,
   Palette,
   PenTool,
   Wrench,
@@ -41,6 +43,7 @@ const Home = ({
   isPending,
   onSelectProject,
   onSelectGalleryItem,
+  onSelectCertificate,
   LoggedProjectCard,
   filteredCertificates,
   activeCertCategory,
@@ -371,24 +374,66 @@ const Home = ({
           ))}
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredCertificates.map((cert) => (
             <article
               key={cert.id}
-              className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+              className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono-label text-[11px] text-[var(--accent-text)]">
-                    {cert.category}
-                  </span>
-                  <Award className="h-4 w-4 text-[var(--ink-muted)]" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={() => onSelectCertificate?.(cert)}
+                aria-label={`View ${cert.title} certificate preview`}
+                className="group relative block w-full cursor-pointer overflow-hidden border-0 border-b border-[var(--border-subtle)] bg-zinc-900 p-0 text-left"
+              >
+                <img
+                  src={cert.image}
+                  alt={`${cert.title} certificate`}
+                  className="aspect-[4/3] w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
+                />
+                <span className="font-mono-label absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-xs">
+                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                  <span>Expand</span>
+                </span>
+              </button>
+
+              <div className="flex flex-1 flex-col justify-between p-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono-label text-[11px] text-[var(--accent-text)]">
+                      {cert.category}
+                    </span>
+                    <Award className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-2 text-sm font-bold text-[var(--ink-primary)]">{cert.title}</h3>
                 </div>
-                <h3 className="mt-2 text-sm font-bold text-[var(--ink-primary)]">{cert.title}</h3>
+
+                <div className="mt-3 border-t border-[var(--border-subtle)] pt-3">
+                  <p className="font-mono-label text-[11px] text-[var(--ink-muted)]">
+                    {cert.issuer} &middot; {cert.year}
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => onSelectCertificate?.(cert)}
+                      className="cta-neutral inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
+                    >
+                      <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                      <span>View Wide</span>
+                    </button>
+                    <a
+                      href={cert.pdfUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ink-primary)] no-underline hover:text-[var(--accent-text)]"
+                    >
+                      <FileText className="h-3 w-3" aria-hidden="true" />
+                      <span>PDF</span>
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               </div>
-              <p className="font-mono-label mt-3 text-[11px] text-[var(--ink-muted)]">
-                {cert.issuer} &middot; {cert.year}
-              </p>
             </article>
           ))}
         </div>

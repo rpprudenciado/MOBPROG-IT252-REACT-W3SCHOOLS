@@ -3,6 +3,16 @@ import photoresistorImg from '../assets/03-photoresistor-sensor.jpg';
 import dht11LcdImg from '../assets/05-dht11-temp-humidity-lcd.jpg';
 import dcMotorPotImg from '../assets/06-dc-motor-potentiometer.jpg';
 import portraitImg from '../assets/portfolio-portrait.jpg';
+import certAgentblazerImg from '../assets/certificates/agentblazer-championship.png';
+import certCisco1Img from '../assets/certificates/exploring-networks-cisco-packet-tracer.png';
+import certCisco2Img from '../assets/certificates/getting-started-cisco-packet-tracer.png';
+import certLinuxImg from '../assets/certificates/introduction-to-linux.png';
+import certJavaImg from '../assets/certificates/java-foundations-award.png';
+import certGitImg from '../assets/certificates/learning-git-and-github.png';
+import certDbImg from '../assets/certificates/programming-foundations-databases.png';
+import certPythonDsImg from '../assets/certificates/python-data-structures-stacks-queues.png';
+import certReactImg from '../assets/certificates/react-essential-training.png';
+import certTechBrgyImg from '../assets/certificates/tech-brgy-summit.png';
 
 export const PROFILE = {
   initials: 'RMP',
@@ -269,17 +279,21 @@ export const CERTIFICATE_CATEGORIES = [
 export const CERTIFICATES = [
   {
     id: 'cert-linux',
-    title: 'Introduction to Linux',
-    issuer: 'Technical Foundation Certificate',
+    title: 'Introduction to Linux (LFS101)',
+    issuer: 'The Linux Foundation',
     category: 'Cloud & Networking',
-    year: '2026',
+    year: '2025',
+    image: certLinuxImg,
+    pdfUrl: '/certificates/introduction-to-linux.pdf',
   },
   {
     id: 'cert-cisco-1',
-    title: 'Exploring Networks with Cisco Packet Tracer',
+    title: 'Exploring Networking with Cisco Packet Tracer',
     issuer: 'Cisco Networking Academy',
     category: 'Cloud & Networking',
     year: '2026',
+    image: certCisco1Img,
+    pdfUrl: '/certificates/exploring-networks-cisco-packet-tracer.pdf',
   },
   {
     id: 'cert-cisco-2',
@@ -287,6 +301,8 @@ export const CERTIFICATES = [
     issuer: 'Cisco Networking Academy',
     category: 'Cloud & Networking',
     year: '2026',
+    image: certCisco2Img,
+    pdfUrl: '/certificates/getting-started-cisco-packet-tracer.pdf',
   },
   {
     id: 'cert-react',
@@ -294,6 +310,8 @@ export const CERTIFICATES = [
     issuer: 'LinkedIn Learning',
     category: 'Web, Git & Leadership',
     year: '2026',
+    image: certReactImg,
+    pdfUrl: '/certificates/react-essential-training.pdf',
   },
   {
     id: 'cert-git',
@@ -301,6 +319,8 @@ export const CERTIFICATES = [
     issuer: 'LinkedIn Learning',
     category: 'Web, Git & Leadership',
     year: '2026',
+    image: certGitImg,
+    pdfUrl: '/certificates/learning-git-and-github.pdf',
   },
   {
     id: 'cert-db',
@@ -308,27 +328,44 @@ export const CERTIFICATES = [
     issuer: 'LinkedIn Learning',
     category: 'Software & Data',
     year: '2026',
+    image: certDbImg,
+    pdfUrl: '/certificates/programming-foundations-databases.pdf',
   },
   {
     id: 'cert-java',
     title: 'Java Foundations — Award of Completion',
-    issuer: 'Technical Training Program',
+    issuer: 'Oracle Academy',
     category: 'Software & Data',
     year: '2026',
+    image: certJavaImg,
+    pdfUrl: '/certificates/java-foundations-award.pdf',
   },
   {
     id: 'cert-python-ds',
-    title: 'Python Data Structures (Trees, Linked Lists, Recursion, Stacks & Queues)',
-    issuer: 'Python Certification Series',
+    title: 'Python Data Structures: Stacks, Queues & Deques',
+    issuer: 'LinkedIn Learning',
     category: 'Software & Data',
     year: '2026',
+    image: certPythonDsImg,
+    pdfUrl: '/certificates/python-data-structures-stacks-queues.pdf',
   },
   {
     id: 'cert-agentblazer',
-    title: 'Agentblazer Championship Workshop & Tech Brgy Summit',
-    issuer: 'Community & Industry Workshops',
+    title: 'Agentblazer Champion Workshop',
+    issuer: 'SmartBridge & Salesforce Partner',
+    category: 'Web, Git & Leadership',
+    year: '2025',
+    image: certAgentblazerImg,
+    pdfUrl: '/certificates/agentblazer-championship.pdf',
+  },
+  {
+    id: 'cert-tech-brgy',
+    title: 'Tech Barangay: AWS x WordPress x Notion',
+    issuer: 'AWS SBG-APC & JPCS-APC',
     category: 'Web, Git & Leadership',
     year: '2026',
+    image: certTechBrgyImg,
+    pdfUrl: '/certificates/tech-brgy-summit.pdf',
   },
 ];
 

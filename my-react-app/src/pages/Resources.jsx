@@ -40,9 +40,9 @@ const RESOURCE_CREDITS = [
     category: 'Original Media & Assets',
     items: [
       {
-        name: 'Rhona-Mae Prudenciado — Hardware Breadboard Captures & Portrait',
+        name: 'Rhona-Mae Prudenciado — Hardware Captures, Portrait & Technical Certificates',
         url: 'https://github.com/rpprudenciado/Arduino-Embedded-Systems-Labs',
-        note: 'Original Arduino Uno lab photographs and personal portrait.',
+        note: 'Original Arduino Uno lab photographs, personal portrait, and verified completion PDFs/previews.',
       },
     ],
   },
