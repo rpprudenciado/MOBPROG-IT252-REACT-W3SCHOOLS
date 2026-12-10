@@ -8,14 +8,9 @@ const Footer = () => (
   <footer className="no-print mt-10 border-t border-[var(--border-subtle)] py-10">
     <div className="container flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
       <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="font-mono-label text-sm font-semibold text-[var(--ink-primary)]">
-            {PROFILE.fullName}
-          </p>
-          <span className="apc-accent-chip font-mono-label rounded-full px-2 py-0.5 text-[10px] font-semibold">
-            APC BSIT
-          </span>
-        </div>
+        <p className="font-mono-label text-sm font-semibold text-[var(--ink-primary)]">
+          {PROFILE.fullName}
+        </p>
         <LegacyBadge />
       </div>
 
