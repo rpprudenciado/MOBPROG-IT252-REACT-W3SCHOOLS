@@ -14,10 +14,10 @@ import {
   Wrench,
 } from 'lucide-react';
 import { GithubIcon } from '../components/BrandIcons';
+import Gallery from '../components/Gallery';
 import {
   CERTIFICATE_CATEGORIES,
   ENGINEERING_FOCUS,
-  HARDWARE_LABS,
   PROFILE,
   SYSTEM_LAYERS,
   VERIFIABLE_STATS,
@@ -40,6 +40,7 @@ const Home = ({
   onLayerChange,
   isPending,
   onSelectProject,
+  onSelectGalleryItem,
   LoggedProjectCard,
   filteredCertificates,
   activeCertCategory,
@@ -322,58 +323,27 @@ const Home = ({
         </div>
       </section>
 
-      {/* Hardware & Embedded Labs Section (All 4 Captures) */}
+      {/* Hardware & Embedded Labs Picture Gallery (All 4 Captures) */}
       <section id="labs" className="container scroll-mt-24" aria-labelledby="labs-heading">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="labs-heading" className="text-2xl font-bold tracking-tight md:text-3xl">
-              Arduino Embedded Hardware Labs
+              Arduino Embedded Hardware Gallery
             </h2>
             <p className="mt-2 max-w-[65ch] text-sm text-[var(--ink-muted)]">
-              Physical breadboard experiments documented with pinout tables and isolated lab branches.
+              Click any circuit photo to inspect it full-size, or open its isolated lab branch.
             </p>
           </div>
-          <a
-            href="https://github.com/rpprudenciado/Arduino-Embedded-Systems-Labs"
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/gallery"
             className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-text)] no-underline hover:underline"
           >
-            <span>Open Hardware Repo</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+            <span>Open Dedicated Gallery View</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="mt-7 grid gap-5 md:grid-cols-2">
-          {HARDWARE_LABS.map((lab) => (
-            <article
-              key={lab.id}
-              className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
-            >
-              <img
-                src={lab.image}
-                alt={`${lab.title} breadboard setup`}
-                className="h-52 w-full object-cover"
-              />
-              <div className="p-5">
-                <p className="font-mono-label text-xs text-[var(--accent-text)]">
-                  {lab.code} &middot; {lab.pins}
-                </p>
-                <h3 className="mt-1 text-lg font-bold text-[var(--ink-primary)]">{lab.title}</h3>
-                <p className="mt-2 text-sm text-[var(--ink-muted)]">{lab.summary}</p>
-                <a
-                  href={lab.branchUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-primary)] no-underline hover:text-[var(--accent-text)]"
-                >
-                  <span>Inspect Branch Sketch</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <Gallery onSelectImage={onSelectGalleryItem} />
       </section>
 
       {/* Curated Certifications & Milestones */}

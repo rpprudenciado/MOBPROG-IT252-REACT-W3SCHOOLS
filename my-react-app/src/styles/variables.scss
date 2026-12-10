@@ -3,6 +3,8 @@ $midnight-violet: #200116;
 $rich-mahogany: #2d0605;
 $crimson-violet: #4c0827;
 $soft-linen: #e6ebe0;
+$apc-blue: #003366;
+$apc-gold: #f2a900;
 $mobile-breakpoint: 768px;
 
 .rmp-status-strip {
@@ -14,6 +16,16 @@ $mobile-breakpoint: 768px;
   letter-spacing: 0.02em;
   padding: 0.5rem 1rem;
   text-align: center;
+}
+
+.apc-accent-chip {
+  background-color: rgba($apc-blue, 0.12);
+  color: $apc-gold;
+  border: 1px solid rgba($apc-gold, 0.35);
+
+  &:hover {
+    border-color: $apc-gold;
+  }
 }
 
 .rmp-accent-pill {

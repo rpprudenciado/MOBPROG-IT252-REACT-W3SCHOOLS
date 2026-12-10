@@ -25,7 +25,7 @@ CustomInput.displayName = 'CustomInput';
 const INITIAL_FORM = {
   name: '',
   email: '',
-  inquiryType: 'OJT / Internship Opportunity',
+  inquiryType: 'Guestbook / Feedback',
   contactMethod: 'Email',
   message: '',
   attachCvNote: true,
@@ -59,7 +59,7 @@ const ContactForm = () => {
       nextErrors.email = 'Please enter a valid email address.';
     }
     if (formData.message.trim().length < 10) {
-      nextErrors.message = 'Please include at least 10 characters about your inquiry.';
+      nextErrors.message = 'Please include at least 10 characters in your message or feedback.';
     }
     return nextErrors;
   };
@@ -73,28 +73,9 @@ const ContactForm = () => {
       return;
     }
 
-    const subject = encodeURIComponent(
-      `[Portfolio Inquiry — ${formData.inquiryType}] from ${formData.name.trim()}`,
-    );
-    const bodyLines = [
-      `Name: ${formData.name.trim()}`,
-      `Reply Email: ${formData.email.trim()}`,
-      `Inquiry Type: ${formData.inquiryType}`,
-      `Preferred Reply Channel: ${formData.contactMethod}`,
-      formData.attachCvNote ? 'CV Note: Please include your latest CV PDF.' : '',
-      '',
-      'Message:',
-      formData.message.trim(),
-    ].filter(Boolean);
-
-    const mailtoHref = `mailto:${PROFILE.email}?subject=${subject}&body=${encodeURIComponent(
-      bodyLines.join('\n'),
-    )}`;
-
-    window.location.href = mailtoHref;
-    setStatusMessage(
-      `Opening your email client addressed to ${PROFILE.email}. If it did not open, copy the email below.`,
-    );
+    const summary = `Salamat, ${formData.name.trim()}! Your ${formData.inquiryType} entry was received (Preferred reply: ${formData.contactMethod}${formData.attachCvNote ? ', CV requested' : ''}). No personal data is stored on this static demo.`;
+    window.alert(summary);
+    setStatusMessage(summary);
   };
 
   const handleCopyEmail = async () => {
@@ -112,10 +93,10 @@ const ContactForm = () => {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-lg font-bold tracking-tight text-[var(--ink-primary)]">
-            Send a Direct Inquiry
+            Guestbook, Survey &amp; Inquiries
           </h3>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">
-            Validated draft opens in your default mail client to {PROFILE.email}.
+            Leave feedback or send an inquiry (client-side validation &amp; alert preview; no data saved).
           </p>
         </div>
 
@@ -171,13 +152,14 @@ const ContactForm = () => {
               onChange={handleChange}
               className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[#4C0827] focus:outline-none"
             >
+              <option value="Guestbook / Feedback">Guestbook / Portfolio Feedback</option>
               <option value="OJT / Internship Opportunity">OJT / Internship Opportunity</option>
               <option value="APC Academic / Org Collaboration">APC Academic / Org Collaboration</option>
               <option value="Web or Systems Project">Web or Systems Project</option>
             </select>
           </div>
 
-          <fieldset className="flex flex-col justify-center gap-2 border-0 p-0 m-0">
+          <fieldset className="m-0 flex flex-col justify-center gap-2 border-0 p-0">
             <legend className="font-mono-label text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
               Preferred Reply
             </legend>
@@ -214,13 +196,13 @@ const ContactForm = () => {
             htmlFor="contact-message"
             className="font-mono-label text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]"
           >
-            Message / Details
+            Message / Guestbook Comment
           </label>
           <textarea
             id="contact-message"
             name="message"
             rows={4}
-            placeholder="Share role details, collaboration scope, or questions..."
+            placeholder="Share portfolio feedback, role details, or collaboration notes..."
             value={formData.message}
             onChange={handleChange}
             className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[#4C0827] focus:outline-none"
@@ -238,7 +220,7 @@ const ContactForm = () => {
             onChange={handleChange}
             className="h-4 w-4 accent-[#4C0827]"
           />
-          <span>Request a PDF copy of my latest Curriculum Vitae</span>
+          <span>Send me a copy of your Curriculum Vitae (PDF)</span>
         </label>
 
         {statusMessage ? (
@@ -256,7 +238,7 @@ const ContactForm = () => {
             className="cta-neutral inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
-            <span>Compose Inquiry</span>
+            <span>Submit Entry</span>
           </button>
 
           <button
@@ -282,7 +264,7 @@ const ContactForm = () => {
             className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[var(--ink-muted)] no-underline hover:text-[var(--ink-primary)]"
           >
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Direct Mailto</span>
+            <span>Direct Email</span>
           </a>
         </div>
       </form>

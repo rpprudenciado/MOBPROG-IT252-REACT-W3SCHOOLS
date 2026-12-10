@@ -12,6 +12,7 @@ import CvPage from './pages/CvPage';
 import Home from './pages/Home';
 import Labs from './pages/Labs';
 import Projects from './pages/Projects';
+import Resources from './pages/Resources';
 
 // React Suspense (Lazy-loaded ContactForm)
 const ContactForm = lazy(() => import('./components/ContactForm'));
@@ -23,7 +24,9 @@ const ROUTE_TITLES = {
   '/': PROFILE.shortName,
   '/projects': `${PROFILE.shortName} | Projects`,
   '/labs': `${PROFILE.shortName} | Hardware Labs`,
+  '/gallery': `${PROFILE.shortName} | Picture Gallery`,
   '/cv': `${PROFILE.shortName} | CV`,
+  '/resources': `${PROFILE.shortName} | Resources`,
   '/contact': `${PROFILE.shortName} | Contact`,
 };
 
@@ -32,13 +35,14 @@ const PortfolioContent = () => {
   const location = useLocation();
 
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [selectedGalleryItem, setSelectedGalleryItem] = useState(null);
   const [activeLayer, setActiveLayer] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCertCategory, setActiveCertCategory] = useState('All');
   const [activeSection, setActiveSection] = useState(null);
   const [isPending, startTransition] = useTransition();
 
-  // Dynamic browser tab title and top-of-page scroll reset per active route/section
+  // Dynamic browser tab title per active route or scrolled section
   useEffect(() => {
     if (location.pathname === '/' && activeSection) {
       document.title = `${PROFILE.shortName} | ${activeSection}`;
@@ -85,11 +89,18 @@ const PortfolioContent = () => {
 
   // useCallback memoized handlers
   const handleSelectProject = useCallback((projectId) => {
+    setSelectedGalleryItem(null);
     setSelectedProjectId(projectId);
+  }, []);
+
+  const handleSelectGalleryItem = useCallback((item) => {
+    setSelectedProjectId(null);
+    setSelectedGalleryItem(item);
   }, []);
 
   const handleCloseModal = useCallback(() => {
     setSelectedProjectId(null);
+    setSelectedGalleryItem(null);
   }, []);
 
   // useTransition for responsive filter switching
@@ -121,6 +132,7 @@ const PortfolioContent = () => {
                 onLayerChange={handleLayerChange}
                 isPending={isPending}
                 onSelectProject={handleSelectProject}
+                onSelectGalleryItem={handleSelectGalleryItem}
                 LoggedProjectCard={LoggedProjectCard}
                 filteredCertificates={filteredCertificates}
                 activeCertCategory={activeCertCategory}
@@ -145,24 +157,26 @@ const PortfolioContent = () => {
               </Projects>
             }
           />
-          <Route path="/labs" element={<Labs />} />
+          <Route path="/labs" element={<Labs onSelectGalleryItem={handleSelectGalleryItem} />} />
+          <Route path="/gallery" element={<Labs onSelectGalleryItem={handleSelectGalleryItem} />} />
           <Route path="/cv" element={<CvPage />} />
+          <Route path="/resources" element={<Resources />} />
           <Route
             path="/contact"
             element={
               <section className="container py-12 md:py-16" aria-labelledby="contact-route-heading">
                 <div className="mb-6 max-w-2xl">
                   <h1 id="contact-route-heading" className="text-3xl font-extrabold tracking-tight md:text-4xl">
-                    Contact &amp; Collaboration
+                    Guestbook &amp; Collaboration
                   </h1>
                   <p className="mt-2 text-sm text-[var(--ink-muted)] md:text-base">
-                    Open to OJT / internship opportunities, technical collaborations, and software builds.
+                    Open to OJT / internship opportunities, portfolio feedback, and software collaborations.
                   </p>
                 </div>
                 <Suspense
                   fallback={
                     <div className="rounded-2xl border border-[var(--border-subtle)] p-6 text-sm text-[var(--ink-muted)]">
-                      Loading Contact Form...
+                      Loading Guestbook Form...
                     </div>
                   }
                 >
@@ -181,6 +195,7 @@ const PortfolioContent = () => {
                 onLayerChange={handleLayerChange}
                 isPending={isPending}
                 onSelectProject={handleSelectProject}
+                onSelectGalleryItem={handleSelectGalleryItem}
                 LoggedProjectCard={LoggedProjectCard}
                 filteredCertificates={filteredCertificates}
                 activeCertCategory={activeCertCategory}
@@ -193,11 +208,12 @@ const PortfolioContent = () => {
 
       <Footer />
 
-      {/* React Portal Modal */}
+      {/* React Portal Modal (Case Study or Gallery Image Preview) */}
       <Modal
-        isOpen={Boolean(selectedProject)}
+        isOpen={Boolean(selectedProject || selectedGalleryItem)}
         onClose={handleCloseModal}
         project={selectedProject}
+        galleryItem={selectedGalleryItem}
       />
 
       {/* Explicit theme state reference for screen readers */}
