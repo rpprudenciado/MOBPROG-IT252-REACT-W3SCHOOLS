@@ -52,7 +52,7 @@ const PortfolioContent = () => {
   }, [location.pathname, activeSection]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
 
   const featuredProject = useMemo(

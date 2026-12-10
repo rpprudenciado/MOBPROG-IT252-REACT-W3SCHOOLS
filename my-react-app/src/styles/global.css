@@ -68,12 +68,12 @@ body {
 .container {
   max-width: 1180px;
   margin-inline: auto;
-  padding: 0 1.5rem;
+  padding-inline: 1.5rem;
 }
 
 @media (min-width: 768px) {
   .container {
-    padding: 0 2rem;
+    padding-inline: 2rem;
   }
 }
 
