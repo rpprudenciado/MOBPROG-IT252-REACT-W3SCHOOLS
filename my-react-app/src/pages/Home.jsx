@@ -123,7 +123,7 @@ const Home = ({
       </section>
 
       {/* About Section */}
-      <section id="about" className="container scroll-mt-24" aria-labelledby="about-heading">
+      <section id="about" className="container scroll-mt-28 md:scroll-mt-32" aria-labelledby="about-heading">
         <div className="grid items-center gap-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:gap-8 sm:rounded-3xl sm:p-7 md:grid-cols-[240px_1fr] md:gap-10 md:p-10 lg:grid-cols-[280px_1fr] lg:gap-12">
           <div className="mx-auto w-full max-w-[220px] sm:max-w-[260px] md:max-w-[280px]">
             <img
@@ -178,7 +178,7 @@ const Home = ({
       </section>
 
       {/* Core Engineering Focus — Single Clean Non-Redundant Grid */}
-      <section className="container scroll-mt-24" aria-labelledby="focus-heading">
+      <section className="container scroll-mt-28 md:scroll-mt-32" aria-labelledby="focus-heading">
         <div>
           <h2 id="focus-heading" className="text-2xl font-bold tracking-tight md:text-3xl">
             Core Engineering Focus
@@ -212,7 +212,7 @@ const Home = ({
       </section>
 
       {/* Flagship Case Study Spotlight + Filterable Projects */}
-      <section id="projects" className="container scroll-mt-24" aria-labelledby="projects-heading">
+      <section id="projects" className="container scroll-mt-28 md:scroll-mt-32" aria-labelledby="projects-heading">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="projects-heading" className="text-2xl font-bold tracking-tight md:text-3xl">
@@ -324,7 +324,7 @@ const Home = ({
       </section>
 
       {/* Hardware & Embedded Labs Picture Gallery (All 4 Captures) */}
-      <section id="labs" className="container scroll-mt-24" aria-labelledby="labs-heading">
+      <section id="labs" className="container scroll-mt-28 md:scroll-mt-32" aria-labelledby="labs-heading">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="labs-heading" className="text-2xl font-bold tracking-tight md:text-3xl">
@@ -347,7 +347,7 @@ const Home = ({
       </section>
 
       {/* Curated Certifications & Milestones */}
-      <section id="certificates" className="container scroll-mt-24" aria-labelledby="certs-heading">
+      <section id="certificates" className="container scroll-mt-28 md:scroll-mt-32" aria-labelledby="certs-heading">
         <div>
           <h2 id="certs-heading" className="text-2xl font-bold tracking-tight md:text-3xl">
             Certifications &amp; Technical Milestones
@@ -418,7 +418,7 @@ const Home = ({
       </section>
 
       {/* Lazy-Loaded Contact Section */}
-      <section id="contact" className="container scroll-mt-24" aria-labelledby="home-contact-heading">
+      <section id="contact" className="container scroll-mt-28 md:scroll-mt-32" aria-labelledby="home-contact-heading">
         <h2 id="home-contact-heading" className="mb-5 text-2xl font-bold tracking-tight md:text-3xl">
           Connect &amp; OJT Inquiries
         </h2>
