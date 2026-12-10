@@ -46,6 +46,21 @@ const RESOURCE_CREDITS = [
       },
     ],
   },
+  {
+    category: 'AI Assistance & Prompt Logs (Criterion #12)',
+    items: [
+      {
+        name: 'Gemini Public Chat 1 — React Architecture & All 7 Hooks',
+        url: 'https://share.gemini.google/Jei8YWfFSoTW',
+        note: 'Structured SPA architecture, ThemeContext useReducer persistence, Portals, Suspense, HOC, and forwardRef walkthrough.',
+      },
+      {
+        name: 'Gemini Public Chat 2 — Debugging, Styling Layers & Mobile Fixes',
+        url: 'https://share.gemini.google/sqHy8DrXAMx2',
+        note: 'CSS Modules, Sass, CSS-in-JS styling boundaries, floating mobile menu overlap fix, and W3C validation review.',
+      },
+    ],
+  },
 ];
 
 const Resources = () => {
