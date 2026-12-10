@@ -43,10 +43,10 @@ const CV_CERTIFICATIONS = [
 
 const CvPage = () => {
   return (
-    <section className="container py-12 md:py-16" aria-labelledby="cv-heading">
+    <section className="container py-8 sm:py-12 md:py-16" aria-labelledby="cv-heading">
       <div className="no-print mx-auto mb-6 flex max-w-[820px] flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 id="cv-heading" className="text-2xl font-extrabold tracking-tight">
+          <h1 id="cv-heading" className="text-xl font-extrabold tracking-tight sm:text-2xl">
             Curriculum Vitae
           </h1>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
@@ -65,15 +65,15 @@ const CvPage = () => {
       </div>
 
       {/* Classic 1-Page Monochrome Resume Sheet (no color accents in print or view) */}
-      <article className="cv-sheet mx-auto max-w-[820px] rounded-lg border border-zinc-300 bg-white px-7 py-8 text-[#111111] shadow-sm md:px-11 md:py-10">
+      <article className="cv-sheet mx-auto max-w-[820px] rounded-lg border border-zinc-300 bg-white px-4 py-6 text-[#111111] shadow-sm sm:px-7 sm:py-8 md:px-11 md:py-10">
         <header className="border-b-2 border-[#111111] pb-4 text-center">
-          <h2 className="font-mono-label text-2xl font-bold tracking-[0.14em] uppercase text-[#111111]">
+          <h2 className="font-mono-label text-lg font-bold tracking-[0.1em] uppercase text-[#111111] sm:text-2xl sm:tracking-[0.14em]">
             {PROFILE.fullName}
           </h2>
-          <p className="mt-1 text-xs font-medium tracking-[0.08em] uppercase text-zinc-700">
+          <p className="mt-1 text-[11px] font-medium tracking-[0.06em] uppercase text-zinc-700 sm:text-xs sm:tracking-[0.08em]">
             2nd-Year BSIT Student &bull; Cloud, Databases &amp; UI/UX
           </p>
-          <p className="mt-1.5 text-[11px] text-zinc-700">
+          <p className="mt-1.5 break-words text-[11px] leading-relaxed text-zinc-700">
             Taguig City, Metro Manila, Philippines &bull; {PROFILE.email} &bull; github.com/rpprudenciado &bull; linkedin.com/in/rpprudenciado
           </p>
         </header>
@@ -92,11 +92,14 @@ const CvPage = () => {
             <h3 className="border-b border-zinc-300 pb-1 text-[11px] font-bold tracking-[0.1em] uppercase text-[#111111]">
               Technical Capabilities
             </h3>
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-2 space-y-2 sm:space-y-1.5">
               {TECHNICAL_STACK_GROUPS.map((group) => (
-                <div key={`cv-${group.domain}`} className="grid grid-cols-[155px_1fr] gap-3">
+                <div
+                  key={`cv-${group.domain}`}
+                  className="grid grid-cols-1 gap-0.5 sm:grid-cols-[155px_1fr] sm:gap-3"
+                >
                   <span className="font-semibold text-[#111111]">{group.domain}:</span>
-                  <span className="text-zinc-800">{group.items.join(', ')}</span>
+                  <span className="min-w-0 text-zinc-800">{group.items.join(', ')}</span>
                 </div>
               ))}
             </div>
@@ -109,7 +112,7 @@ const CvPage = () => {
             <div className="mt-2 space-y-3">
               {CV_PROJECTS.map((proj) => (
                 <div key={`cv-${proj.title}`}>
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
                     <h4 className="font-bold text-[#111111]">{proj.title}</h4>
                     <span className="shrink-0 text-[11px] text-zinc-600">{proj.year}</span>
                   </div>

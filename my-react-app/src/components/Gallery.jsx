@@ -7,7 +7,7 @@ const Gallery = ({ onSelectImage }) => {
       {HARDWARE_LABS.map((lab) => (
         <article
           key={lab.id}
-          className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+          className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
         >
           <button
             type="button"
@@ -18,7 +18,7 @@ const Gallery = ({ onSelectImage }) => {
             <img
               src={lab.image}
               alt={`${lab.title} breadboard setup`}
-              className="h-56 w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+              className="h-48 w-full object-cover transition-transform duration-200 group-hover:scale-[1.02] sm:h-56 md:h-60"
             />
             <span className="font-mono-label absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-3 py-1 text-[11px] font-medium text-white">
               <Maximize2 className="h-3 w-3" aria-hidden="true" />
@@ -26,7 +26,7 @@ const Gallery = ({ onSelectImage }) => {
             </span>
           </button>
 
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <p className="font-mono-label inline-flex items-center gap-1.5 text-xs text-[var(--accent-text)]">
               <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
               <span>

@@ -89,7 +89,7 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 md:p-8">
+    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 md:p-8">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-lg font-bold tracking-tight text-[var(--ink-primary)]">
@@ -163,7 +163,7 @@ const ContactForm = () => {
             <legend className="font-mono-label text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
               Preferred Reply
             </legend>
-            <div className="flex items-center gap-5 pt-1 text-sm text-[var(--ink-primary)]">
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-sm text-[var(--ink-primary)] sm:gap-5">
               <label className="inline-flex cursor-pointer items-center gap-2">
                 <input
                   type="radio"
@@ -232,38 +232,38 @@ const ContactForm = () => {
           </div>
         ) : null}
 
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
           <button
             type="submit"
-            className="cta-neutral inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+            className="cta-neutral inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold sm:w-auto"
           >
-            <Send className="h-4 w-4" aria-hidden="true" />
+            <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Submit Entry</span>
           </button>
 
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="cta-neutral inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium"
+            className="cta-neutral inline-flex max-w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Copied {PROFILE.email}</span>
+                <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">Copied {PROFILE.email}</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Copy {PROFILE.email}</span>
+                <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">Copy {PROFILE.email}</span>
               </>
             )}
           </button>
 
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[var(--ink-muted)] no-underline hover:text-[var(--ink-primary)]"
+            className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-xs font-medium text-[var(--ink-muted)] no-underline hover:text-[var(--ink-primary)] sm:justify-start"
           >
-            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Direct Email</span>
           </a>
         </div>

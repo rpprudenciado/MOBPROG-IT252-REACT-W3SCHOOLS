@@ -92,12 +92,12 @@ const Header = ({ activeSection, onSectionSelect }) => {
           })}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <NavLink
             to="/cv"
             onClick={() => setMobileOpen(false)}
             className={({ isActive }) =>
-              `font-mono-label inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold no-underline transition-colors ${
+              `font-mono-label inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold no-underline transition-colors sm:gap-2 sm:px-6 sm:py-3 sm:text-sm ${
                 isActive
                   ? 'border-[#4C0827] bg-[#4C0827] text-[#E6EBE0]'
                   : 'border-[var(--border-subtle)] bg-[var(--ink-primary)] text-[var(--bg-canvas)] hover:border-[#4C0827] hover:bg-[#4C0827] hover:text-[#E6EBE0]'
@@ -105,7 +105,7 @@ const Header = ({ activeSection, onSectionSelect }) => {
             }
             title="Open printable Curriculum Vitae"
           >
-            <FileText className="h-4 w-4" aria-hidden="true" />
+            <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             <span>CV</span>
           </NavLink>
 
@@ -114,7 +114,7 @@ const Header = ({ activeSection, onSectionSelect }) => {
             onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
             aria-label={state.darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             title={state.darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] transition-colors hover:border-[#4C0827] hover:bg-[#4C0827] hover:text-[#E6EBE0]"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] transition-colors hover:border-[#4C0827] hover:bg-[#4C0827] hover:text-[#E6EBE0] sm:h-11 sm:w-11"
           >
             {state.darkMode ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -128,7 +128,7 @@ const Header = ({ activeSection, onSectionSelect }) => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className={`${styles.mobileOnly} inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)]`}
+            className={`${styles.mobileOnly} inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] sm:h-11 sm:w-11`}
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -149,7 +149,7 @@ const Header = ({ activeSection, onSectionSelect }) => {
                   key={item.label}
                   type="button"
                   onClick={() => handleSectionLink(item)}
-                  className={`font-mono-label w-full cursor-pointer rounded-lg border-0 px-3 py-2 text-left text-sm font-medium ${
+                  className={`font-mono-label w-full cursor-pointer rounded-lg border-0 px-3.5 py-2.5 text-left text-sm font-medium ${
                     isActive
                       ? 'bg-[#4C0827] text-[#E6EBE0]'
                       : 'bg-transparent text-[var(--ink-primary)] hover:bg-[#4C0827] hover:text-[#E6EBE0]'

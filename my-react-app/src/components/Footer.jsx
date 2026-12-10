@@ -5,16 +5,16 @@ import { GithubIcon, LinkedInIcon } from './BrandIcons';
 import LegacyBadge from './LegacyBadge';
 
 const Footer = () => (
-  <footer className="no-print mt-10 border-t border-[var(--border-subtle)] py-10">
+  <footer className="no-print mt-10 border-t border-[var(--border-subtle)] py-8 sm:py-10">
     <div className="container flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-      <div>
+      <div className="min-w-0">
         <p className="font-mono-label text-sm font-semibold text-[var(--ink-primary)]">
           {PROFILE.fullName}
         </p>
         <LegacyBadge />
       </div>
 
-      <div className="flex flex-wrap items-center gap-5 text-xs font-medium">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-medium">
         <Link
           to="/resources"
           className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] no-underline hover:text-[var(--ink-primary)]"

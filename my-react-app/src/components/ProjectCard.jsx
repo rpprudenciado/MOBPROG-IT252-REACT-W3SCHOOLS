@@ -24,7 +24,8 @@ const ProjectCard = ({
       ? `1px solid ${state.darkMode ? 'rgba(255, 255, 255, 0.11)' : 'rgba(9, 9, 11, 0.12)'}`
       : '1px solid #4C0827',
     borderRadius: '14px',
-    padding: '1.35rem',
+    padding: '1.25rem',
+    minWidth: 0,
     backgroundColor: isCompleted
       ? state.darkMode
         ? '#0f0f12'

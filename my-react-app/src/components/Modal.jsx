@@ -28,11 +28,11 @@ const Modal = ({ isOpen, onClose, project, galleryItem }) => {
       aria-modal="true"
       aria-labelledby="portal-modal-title"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-4"
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-[var(--ink-primary)] shadow-2xl md:p-8"
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-[var(--ink-primary)] shadow-2xl sm:p-6 md:p-8"
       >
         {galleryItem ? (
           <>
@@ -46,7 +46,7 @@ const Modal = ({ isOpen, onClose, project, galleryItem }) => {
                 </p>
                 <h2
                   id="portal-modal-title"
-                  className="mt-1 text-xl font-bold tracking-tight md:text-2xl"
+                  className="mt-1 text-lg font-bold tracking-tight sm:text-xl md:text-2xl"
                 >
                   {galleryItem.title}
                 </h2>
@@ -74,12 +74,12 @@ const Modal = ({ isOpen, onClose, project, galleryItem }) => {
               {galleryItem.summary}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+            <div className="mt-6 flex flex-col-reverse items-stretch gap-3 border-t border-[var(--border-subtle)] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <a
                 href={galleryItem.branchUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="cta-neutral inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold no-underline"
+                className="cta-neutral inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold no-underline"
               >
                 <GithubIcon className="h-3.5 w-3.5" />
                 <span>Inspect Lab Branch &amp; Code</span>
@@ -89,7 +89,7 @@ const Modal = ({ isOpen, onClose, project, galleryItem }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="cursor-pointer rounded-full border-0 bg-transparent px-3 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                className="cursor-pointer rounded-full border-0 bg-transparent px-3 py-1.5 text-center text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] sm:text-left"
               >
                 Close
               </button>
@@ -104,7 +104,7 @@ const Modal = ({ isOpen, onClose, project, galleryItem }) => {
                 </p>
                 <h2
                   id="portal-modal-title"
-                  className="mt-1 text-xl font-bold tracking-tight md:text-2xl"
+                  className="mt-1 text-lg font-bold tracking-tight sm:text-xl md:text-2xl"
                 >
                   {project.title}
                 </h2>
@@ -154,7 +154,7 @@ const Modal = ({ isOpen, onClose, project, galleryItem }) => {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+            <div className="mt-6 flex flex-col-reverse items-stretch gap-3 border-t border-[var(--border-subtle)] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-2">
                 {project.liveUrl ? (
                   <a

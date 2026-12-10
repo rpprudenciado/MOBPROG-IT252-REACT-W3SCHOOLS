@@ -50,9 +50,9 @@ const RESOURCE_CREDITS = [
 
 const Resources = () => {
   return (
-    <section className="container py-12 md:py-16" aria-labelledby="resources-heading">
+    <section className="container py-8 sm:py-12 md:py-16" aria-labelledby="resources-heading">
       <div className="max-w-2xl">
-        <h1 id="resources-heading" className="text-3xl font-extrabold tracking-tight md:text-4xl">
+        <h1 id="resources-heading" className="text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">
           Resources &amp; Attributions
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] md:text-base">
@@ -64,7 +64,7 @@ const Resources = () => {
         {RESOURCE_CREDITS.map((group) => (
           <div
             key={group.category}
-            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
+            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
           >
             <h2 className="font-mono-label text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
               {group.category}
@@ -74,9 +74,9 @@ const Resources = () => {
               {group.items.map((item) => (
                 <li
                   key={item.name}
-                  className="flex flex-col justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 first:border-t-0 first:pt-0 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-2.5 border-t border-[var(--border-subtle)] pt-3 first:border-t-0 first:pt-0 sm:flex-row sm:items-center sm:gap-4"
                 >
-                  <div>
+                  <div className="min-w-0 break-words">
                     <p className="text-sm font-bold text-[var(--ink-primary)]">{item.name}</p>
                     <p className="text-xs text-[var(--ink-muted)]">{item.note}</p>
                   </div>
@@ -84,7 +84,7 @@ const Resources = () => {
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="cta-neutral inline-flex shrink-0 items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold no-underline"
+                    className="cta-neutral inline-flex shrink-0 self-start items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold no-underline sm:self-auto"
                   >
                     <span>Visit</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -27,8 +27,8 @@ import {
 const ContactForm = lazy(() => import('../components/ContactForm'));
 
 const InlinePill = ({ icon: Icon, children }) => (
-  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-linen)] px-3 py-0.5 text-sm font-semibold text-[var(--ink-primary)] align-middle">
-    <Icon className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
+  <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-linen)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-primary)] align-middle sm:px-3 sm:text-sm">
+    <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
     <span>{children}</span>
   </span>
 );
@@ -52,67 +52,67 @@ const Home = ({
   };
 
   return (
-    <div className="space-y-24 pb-8 md:space-y-28">
+    <div className="space-y-16 pb-8 sm:space-y-20 md:space-y-28">
       {/* Hero Section — Balanced full-screen arrival */}
       <section
-        className="flex min-h-[calc(100vh-6rem)] items-center py-12 md:py-16"
+        className="flex min-h-[calc(100vh-5.5rem)] items-center py-8 sm:py-12 md:py-16"
         aria-labelledby="hero-heading"
       >
         <div className="container">
           <div className="mx-auto w-full max-w-4xl text-center">
             <h1
               id="hero-heading"
-              className="text-5xl font-extrabold tracking-tight text-[var(--ink-primary)] sm:text-6xl md:text-7xl lg:text-[4.75rem]"
+              className="text-4xl font-extrabold tracking-tight text-[var(--ink-primary)] sm:text-6xl md:text-7xl lg:text-[4.75rem]"
             >
               {PROFILE.shortName}
             </h1>
 
-            <p className="mt-6 text-xl font-medium text-[var(--ink-primary)] md:text-2xl">
+            <p className="mt-5 text-lg font-medium text-[var(--ink-primary)] sm:mt-6 sm:text-xl md:text-2xl">
               {PROFILE.tagline}
             </p>
 
-            <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
+            <p className="mx-auto mt-3.5 max-w-3xl text-sm leading-relaxed text-[var(--ink-muted)] sm:mt-4 sm:text-base md:text-lg">
               {PROFILE.subTagline}
             </p>
 
             {/* Neutral-at-rest CTAs: highlight only on hover, focus, or active click */}
-            <div className="mt-11 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <button
                 type="button"
                 onClick={() => scrollTo('projects')}
-                className="cta-neutral inline-flex cursor-pointer items-center gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold"
+                className="cta-neutral inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"
               >
                 <span>Explore Builds</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => scrollTo('labs')}
-                className="cta-neutral inline-flex cursor-pointer items-center gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold"
+                className="cta-neutral inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"
               >
-                <Cpu className="h-5 w-5" aria-hidden="true" />
+                <Cpu className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 <span>View Hardware Labs</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => scrollTo('contact')}
-                className="cta-neutral inline-flex cursor-pointer items-center gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold"
+                className="cta-neutral inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"
               >
                 <span>Get in Touch</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Verifiable Student Metrics */}
-            <dl className="mx-auto mt-14 grid max-w-3xl grid-cols-1 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-1 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] sm:mt-14 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {VERIFIABLE_STATS.map((stat) => (
-                <div key={stat.label} className="px-7 py-6">
+                <div key={stat.label} className="px-5 py-4 sm:px-7 sm:py-6">
                   <dt className="font-mono-label text-xs tracking-wider text-[var(--ink-muted)]">
                     {stat.label}
                   </dt>
-                  <dd className="tabular-nums mt-1.5 text-3xl font-bold text-[var(--ink-primary)] md:text-4xl">
+                  <dd className="tabular-nums mt-1 text-2xl font-bold text-[var(--ink-primary)] sm:mt-1.5 sm:text-3xl md:text-4xl">
                     {stat.value}
                   </dd>
                 </div>
@@ -124,8 +124,8 @@ const Home = ({
 
       {/* About Section */}
       <section id="about" className="container scroll-mt-24" aria-labelledby="about-heading">
-        <div className="grid items-center gap-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 md:grid-cols-[280px_1fr] md:gap-12 md:p-10">
-          <div className="mx-auto w-full max-w-[280px]">
+        <div className="grid items-center gap-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:gap-8 sm:rounded-3xl sm:p-7 md:grid-cols-[240px_1fr] md:gap-10 md:p-10 lg:grid-cols-[280px_1fr] lg:gap-12">
+          <div className="mx-auto w-full max-w-[220px] sm:max-w-[260px] md:max-w-[280px]">
             <img
               src={PROFILE.portrait}
               alt="Portrait of Rhona-Mae Prudenciado"
@@ -133,15 +133,15 @@ const Home = ({
             />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h2
               id="about-heading"
-              className="font-mono-label text-3xl font-bold tracking-tight text-[var(--ink-primary)] md:text-4xl"
+              className="font-mono-label text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl md:text-4xl"
             >
               {PROFILE.fullName}
             </h2>
 
-            <p className="mt-5 max-w-[65ch] text-base leading-[2.1] text-[var(--ink-muted)] md:text-lg md:leading-[2.15]">
+            <p className="mt-4 max-w-[65ch] text-sm leading-[2.1] text-[var(--ink-muted)] sm:mt-5 sm:text-base md:text-lg md:leading-[2.15]">
               I&apos;m a <InlinePill icon={GraduationCap}>sophomore IT student</InlinePill> at{' '}
               <InlinePill icon={Building2}>Asia Pacific College</InlinePill> working across{' '}
               <InlinePill icon={Cloud}>cloud</InlinePill>,{' '}
@@ -149,7 +149,7 @@ const Home = ({
               <InlinePill icon={Palette}>UI/UX</InlinePill>.
             </p>
 
-            <p className="mt-3.5 max-w-[65ch] text-base leading-[2.1] text-[var(--ink-muted)] md:text-lg md:leading-[2.15]">
+            <p className="mt-3 max-w-[65ch] text-sm leading-[2.1] text-[var(--ink-muted)] sm:mt-3.5 sm:text-base md:text-lg md:leading-[2.15]">
               Right now I&apos;m building{' '}
               <InlinePill icon={Wrench}>hands-on projects</InlinePill> every term. I love turning{' '}
               <InlinePill icon={PenTool}>rough ideas</InlinePill> into clean, working systems.
@@ -192,7 +192,7 @@ const Home = ({
           {ENGINEERING_FOCUS.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
+              className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
             >
               <h3 className="text-base font-bold text-[var(--ink-primary)]">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{item.summary}</p>
@@ -232,7 +232,7 @@ const Home = ({
         </div>
 
         {featuredProject ? (
-          <article className="mt-7 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 md:p-8">
+          <article className="mt-7 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:rounded-3xl sm:p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono-label rounded-full bg-[#4C0827] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#E6EBE0]">
                 Featured Case Study &middot; {featuredProject.course}
@@ -242,7 +242,7 @@ const Home = ({
               </span>
             </div>
 
-            <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-[var(--ink-primary)] md:text-3xl">
+            <h3 className="mt-4 text-xl font-extrabold tracking-tight text-[var(--ink-primary)] sm:text-2xl md:text-3xl">
               {featuredProject.title}
             </h3>
 
@@ -371,7 +371,7 @@ const Home = ({
           ))}
         </div>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredCertificates.map((cert) => (
             <article
               key={cert.id}

@@ -11,9 +11,9 @@ const Projects = ({
   children,
 }) => {
   return (
-    <section className="container py-12 md:py-16" aria-labelledby="projects-page-heading">
+    <section className="container py-8 sm:py-12 md:py-16" aria-labelledby="projects-page-heading">
       <div className="max-w-2xl">
-        <h1 id="projects-page-heading" className="text-3xl font-extrabold tracking-tight md:text-4xl">
+        <h1 id="projects-page-heading" className="text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">
           Projects &amp; Case Studies
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] md:text-base">

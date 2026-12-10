@@ -3,10 +3,10 @@ import { GithubIcon } from '../components/BrandIcons';
 
 const Labs = ({ onSelectGalleryItem }) => {
   return (
-    <section className="container py-12 md:py-16" aria-labelledby="labs-page-heading">
+    <section className="container py-8 sm:py-12 md:py-16" aria-labelledby="labs-page-heading">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 id="labs-page-heading" className="text-3xl font-extrabold tracking-tight md:text-4xl">
+          <h1 id="labs-page-heading" className="text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">
             Hardware Picture Gallery &amp; Labs
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] md:text-base">
