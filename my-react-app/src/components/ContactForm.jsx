@@ -117,7 +117,7 @@ const ContactForm = () => {
             label="Your Name"
             type="text"
             name="name"
-            placeholder="Alex Santos"
+            placeholder="Your Name"
             value={formData.name}
             onChange={handleChange}
             error={errors.name}
@@ -129,7 +129,7 @@ const ContactForm = () => {
             label="Email Address"
             type="email"
             name="email"
-            placeholder="alex@company.com"
+            placeholder="email@example.com"
             value={formData.email}
             onChange={handleChange}
             error={errors.email}
